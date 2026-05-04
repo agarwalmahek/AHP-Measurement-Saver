@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aakarshan Home Plus – Measurement Saver
 
-## Getting Started
+A professional Next.js 14 web application for recording and managing client measurement data (curtains, blinds, channels) and exporting to Excel (.xlsx).
 
-First, run the development server:
+---
+
+## Tech Stack
+
+- **Next.js 14** (App Router)
+- **TypeScript**
+- **Tailwind CSS** (with custom brand tokens)
+- **SheetJS / xlsx** — Excel file creation and manipulation
+- **Vercel Blob Storage** — persistent cloud storage for the Excel file
+- **Google Fonts** — Playfair Display + Lato
+
+---
+
+## Setup & Development
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment variables
+
+Copy the example file and fill in your Vercel Blob token:
+
+```bash
+cp .env.local.example .env.local
+```
+
+Edit `.env.local`:
+
+```env
+BLOB_READ_WRITE_TOKEN=your_vercel_blob_token_here
+```
+
+> **How to get the token:**  
+> Vercel Dashboard → Your Project → Storage → Connect a Blob Store → Copy the `BLOB_READ_WRITE_TOKEN`.
+
+### 3. Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment on Vercel
 
-## Learn More
+### 1. Push to GitHub
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git add .
+git commit -m "Initial commit"
+git push origin main
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Import on Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Go to [vercel.com](https://vercel.com) → New Project → Import your repo.
+2. Vercel auto-detects Next.js — no extra config needed.
 
-## Deploy on Vercel
+### 3. Add Blob Storage
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. In your Vercel project → **Storage** tab → **Create** → **Blob**.
+2. Connect it to your project — Vercel auto-injects `BLOB_READ_WRITE_TOKEN`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 4. Deploy
+
+```bash
+vercel deploy
+```
+
+Or push to `main` for automatic deployments.
+
+---
+
+## Project Structure
+
+```
+ahp-measurements/
+├── app/
+│   ├── layout.tsx              # Root layout
+│   ├── page.tsx                # Home page
+│   ├── globals.css             # Global styles + Google Fonts
+│   └── add/
+│       └── page.tsx            # Add Measurement form
+│   └── api/
+│       ├── save-measurement/
+│       │   └── route.ts        # POST: saves measurement to Excel
+│       └── download-excel/
+│           └── route.ts        # GET: downloads the .xlsx file
+├── components/
+│   ├── Header.tsx              # Shared header with logo + contact
+│   └── Footer.tsx              # Shared footer
+├── lib/
+│   ├── excel.ts                # Excel workbook utilities (SheetJS)
+│   └── blob.ts                 # Vercel Blob fetch/upload helpers
+├── public/
+│   └── logo.png                # Brand logo
+├── tailwind.config.ts          # Brand color tokens
+├── vercel.json                 # Vercel deployment config
+└── .env.local.example          # Environment variable template
+```
+
+---
+
+## Excel File Structure
+
+| Column | Description |
+|--------|-------------|
+| Date | Entry date |
+| Client Name | Customer name |
+| Client Address | Customer address |
+| Phone | Contact number |
+| Particular | Item name (e.g. Living Room Blinds) |
+| Channel # | Channel index (1, 2, 3…) |
+| Wall Height (ft) | Measured wall height |
+| Wall Width (ft) | Measured wall width |
+| Channel Qty | Number of channels |
+| Channel Width | Width of each channel |
+
+- **One row per channel** — client info is repeated across rows
+- **Headers** are styled with saffron-gold background (#C9A84C)
+- **Never deleted** — only ever appended
+
+---
+
+## Brand Info
+
+- **Address:** Maharaja Mansion, Kharkai Link Road, Bistupur - 831001
+- **Phone:** 8986655533 / 9334800533
+- **Email:** aakarshanhomeplus@gmail.com
+- **GST:** 20ABQFA9712L1Z8
+- **UDYAM:** UDYAM-JH-06-0026526

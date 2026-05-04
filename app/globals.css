@@ -1,27 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Lato:wght@300;400;700;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --saffron: #C9A84C;
+  --saffron-dark: #A8872E;
+  --deep-brown: #3B2A1A;
+  --medium-brown: #6B4C2A;
+  --cream: #FFF8F0;
+  --cream-dark: #F5EBD8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cream);
+  color: var(--deep-brown);
+  font-family: 'Lato', sans-serif;
+  min-height: 100vh;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-saffron hover:bg-saffron-dark text-deep-brown font-lato font-bold py-3 px-6 rounded-xl transition-all duration-200 shadow-warm hover:shadow-warm-lg active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed;
   }
+
+  .btn-secondary {
+    @apply border-2 border-saffron text-saffron hover:bg-saffron hover:text-deep-brown font-lato font-bold py-3 px-6 rounded-xl transition-all duration-200 active:scale-95;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-warm p-6;
+  }
+
+  .input-field {
+    @apply w-full bg-cream border border-cream-dark rounded-xl px-4 py-3 text-deep-brown placeholder-medium-brown/50 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-all duration-200 font-lato;
+  }
+
+  .label {
+    @apply block text-sm font-bold text-medium-brown mb-1 font-lato;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--saffron);
+  border-radius: 3px;
 }
