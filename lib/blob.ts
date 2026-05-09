@@ -1,4 +1,4 @@
-import { put, head } from "@vercel/blob";
+import { put, list } from "@vercel/blob";
 
 export const BLOB_KEY = "ahp-measurements/measurements.xlsx";
 
@@ -8,16 +8,27 @@ export const BLOB_KEY = "ahp-measurements/measurements.xlsx";
  */
 export async function fetchBlobBuffer(): Promise<Buffer | null> {
   try {
-    // head() throws if blob doesn't exist
-    const meta = await head(BLOB_KEY, {
+    const { blobs } = await list({
+      prefix: BLOB_KEY,
       token: process.env.BLOB_READ_WRITE_TOKEN,
     });
-    const res = await fetch(meta.downloadUrl, { cache: "no-store" });
-    if (!res.ok) return null;
+    
+    const blob = blobs.find(b => b.pathname === BLOB_KEY);
+    if (!blob) {
+      console.log(`[fetchBlobBuffer] Blob not found for pathname: ${BLOB_KEY}`);
+      return null;
+    }
+
+    console.log(`[fetchBlobBuffer] Downloading from: ${blob.downloadUrl}`);
+    const res = await fetch(`${blob.downloadUrl}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) {
+      console.error(`[fetchBlobBuffer] Failed to download blob: ${res.statusText}`);
+      return null;
+    }
     const ab = await res.arrayBuffer();
     return Buffer.from(ab);
-  } catch {
-    // Blob not found or token not set
+  } catch (err) {
+    console.error("[fetchBlobBuffer] Error:", err);
     return null;
   }
 }
