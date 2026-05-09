@@ -32,6 +32,7 @@ export async function uploadBlobBuffer(buffer: Buffer): Promise<string> {
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     token: process.env.BLOB_READ_WRITE_TOKEN,
     addRandomSuffix: false,
+    allowOverwrite: true,
   });
   return url;
 }
