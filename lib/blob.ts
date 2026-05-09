@@ -12,7 +12,7 @@ export async function fetchBlobBuffer(): Promise<Buffer | null> {
     const meta = await head(BLOB_KEY, {
       token: process.env.BLOB_READ_WRITE_TOKEN,
     });
-    const res = await fetch(meta.downloadUrl);
+    const res = await fetch(meta.downloadUrl, { cache: "no-store" });
     if (!res.ok) return null;
     const ab = await res.arrayBuffer();
     return Buffer.from(ab);

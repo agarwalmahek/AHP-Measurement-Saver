@@ -10,6 +10,7 @@ import { fetchBlobBuffer, uploadBlobBuffer } from "@/lib/blob";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
+export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
   try {
